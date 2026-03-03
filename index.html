@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoinTracer</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="glow-top"></div>
+  <div class="glow-bottom"></div>
+
+  <div id="preloader">
+    <p class="loading-text">COINTRACER</p>
+    <div class="bar-container">
+      <div class="bar"></div>
+    </div>
+    <p class="loading-sub">loading market data...</p>
+  </div>
+
+  <div id="alertPopup">
+    <p id="alertText">BTC moving up 📈</p>
+  </div>
+
+  <div id="app" class="hidden">
+
+    <nav>
+      <div class="nav-logo">
+        <div class="logo-box">C</div>
+        <h1>CoinTracer</h1>
+      </div>
+      <div class="nav-links">
+        <span class="live-badge">● LIVE</span>
+        <button class="btn-signup">Sign Up</button>
+      </div>
+    </nav>
+
+    <!-- i copied this ticker trick from a youtube video it looks so cool -->
+    <div class="ticker">
+      <div class="ticker-track">
+        <span>BTC <span class="green">$52,148 +2.4%</span></span>
+        <span>ETH <span class="green">$3,102 +1.8%</span></span>
+        <span>SOL <span class="red">$140.22 -0.4%</span></span>
+        <span>ADA <span class="green">$0.452 +3.1%</span></span>
+        <span>AVAX <span class="red">$38.10 -2.2%</span></span>
+        <span>BNB <span class="green">$412.80 +0.9%</span></span>
+        <span>DOT <span class="red">$8.74 -1.1%</span></span>
+        <span>MATIC <span class="green">$1.12 +4.3%</span></span>
+        <span>BTC <span class="green">$52,148 +2.4%</span></span>
+        <span>ETH <span class="green">$3,102 +1.8%</span></span>
+        <span>SOL <span class="red">$140.22 -0.4%</span></span>
+        <span>ADA <span class="green">$0.452 +3.1%</span></span>
+        <span>AVAX <span class="red">$38.10 -2.2%</span></span>
+        <span>BNB <span class="green">$412.80 +0.9%</span></span>
+        <span>DOT <span class="red">$8.74 -1.1%</span></span>
+        <span>MATIC <span class="green">$1.12 +4.3%</span></span>
+      </div>
+    </div>
+
+    <div class="dashboard">
+
+      <div class="top-section">
+        <div class="btc-price-area">
+          <p class="coin-label">Bitcoin (BTC)</p>
+          <h2 id="mainPrice">$52,000</h2>
+          <p id="priceChange" class="green">+2.4% Today</p>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <p class="stat-label">Market Cap</p>
+            <p class="stat-num">$1.02T</p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-label">24h Volume</p>
+            <p class="stat-num">$38.4B</p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-label">24h High</p>
+            <p class="stat-num" id="dayHigh">$53,200</p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-label">24h Low</p>
+            <p class="stat-num" id="dayLow">$51,100</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <p class="chart-label">BTC Price Chart</p>
+        <canvas id="priceChart"></canvas>
+      </div>
+
+      <div class="two-charts">
+        <div class="small-chart-box">
+          <p class="chart-label">Portfolio</p>
+          <canvas id="pieChart"></canvas>
+        </div>
+        <div class="small-chart-box">
+          <p class="chart-label">Volume</p>
+          <canvas id="barChart"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="section-title-row">
+      <h3>Top Coins</h3>
+    </div>
+    <div id="cryptoGrid"></div>
+
+    <div class="section-title-row">
+      <h3>Latest News</h3>
+    </div>
+    <div class="news-grid">
+      <div class="news-card">
+        <img src="https://images.unsplash.com/photo-1621761191319-c6fb62004040?w=600&q=80" alt="bitcoin news">
+        <div class="news-text">
+          <p class="news-source">CoinDesk · 2h ago</p>
+          <h4>Bitcoin ETF Momentum Builds as Institutions Step In</h4>
+          <p>Institutional investors continue pushing BTC higher amid growing ETF speculation.</p>
+          <button class="news-btn">Read More</button>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://images.unsplash.com/photo-1622630998477-20aa696ecb05?w=600&q=80" alt="ethereum news">
+        <div class="news-text">
+          <p class="news-source">The Block · 4h ago</p>
+          <h4>Ethereum Gas Fees Drop to 6-Month Low</h4>
+          <p>Lower gas fees could trigger a surge in DeFi activity this quarter.</p>
+          <button class="news-btn">Read More</button>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=600&q=80" alt="solana news">
+        <div class="news-text">
+          <p class="news-source">Decrypt · 6h ago</p>
+          <h4>Solana TVL Hits New All-Time High</h4>
+          <p>Total value locked in Solana protocols surpassed $8B this week.</p>
+          <button class="news-btn">Read More</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title-row">
+      <h3>Social Feed</h3>
+    </div>
+    <div class="tweets-grid">
+      <div class="tweet-card">
+        <div class="tweet-top">
+          <div class="avatar blue-av">CA</div>
+          <div>
+            <p class="handle">@CryptoAnalyst</p>
+            <p class="followers">142K followers</p>
+          </div>
+        </div>
+        <p class="tweet-body">BTC looks ready for a breakout 🚀 Watch the $55k resistance level. If we close above on the daily we could see $58k fast.</p>
+        <div class="tweet-stats">
+          <span>♥ 2.4K</span>
+          <span>↩ 841</span>
+          <span>14m ago</span>
+        </div>
+      </div>
+      <div class="tweet-card">
+        <div class="tweet-top">
+          <div class="avatar green-av">DI</div>
+          <div>
+            <p class="handle">@DeFiInsider</p>
+            <p class="followers">89.2K followers</p>
+          </div>
+        </div>
+        <p class="tweet-body">ETH staking demand is surging again. Institutions quietly accumulating while retail sleeps 👀</p>
+        <div class="tweet-stats">
+          <span>♥ 1.8K</span>
+          <span>↩ 604</span>
+          <span>37m ago</span>
+        </div>
+      </div>
+      <div class="tweet-card">
+        <div class="tweet-top">
+          <div class="avatar yellow-av">AD</div>
+          <div>
+            <p class="handle">@AltcoinDaily</p>
+            <p class="followers">214K followers</p>
+          </div>
+        </div>
+        <p class="tweet-body">Solana ecosystem growing fast — developers up 18% YoY. This cycle is different, the infra is ready.</p>
+        <div class="tweet-stats">
+          <span>♥ 3.1K</span>
+          <span>↩ 1.2K</span>
+          <span>1h ago</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>© 2024 CoinTracer — not financial advice</p>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
